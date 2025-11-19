@@ -1,0 +1,75 @@
+
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8"/>
+  <title>CodeBuddy Complete</title>
+  <style>
+    :root{--bg:#0f1724;--card:#0b1220;--muted:#9aa4b2;--accent:#4f46e5}
+    body{font-family:Inter, Arial; background:var(--bg); color:#e6eef6; margin:0; padding:24px}
+    .container{max-width:1000px;margin:0 auto}
+    h1{margin:0 0 12px}
+    .row{display:flex;gap:12px}
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); padding:16px; border-radius:12px; box-shadow:0 8px 30px rgba(2,6,23,0.6)}
+    input, select, textarea{width:100%; padding:10px; border-radius:8px; border:1px solid #203048; background:#071025; color:#e6eef6}
+    button{background:var(--accent); color:white; padding:10px 12px; border-radius:8px; border:none; cursor:pointer}
+    .muted{color:var(--muted); font-size:13px}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>CodeBuddy Complete</h1>
+
+    <div class="card" style="margin-bottom:12px">
+      <h3>API & Güvenlik</h3>
+      <div class="row" style="align-items:center">
+        <input id="apikey" type="password" placeholder="OpenAI API Key (sk-...)" />
+        <button id="saveKey">Kaydet</button>
+      </div>
+      <p class="muted">Keytar ile anahtar güvenli biçimde saklanabilir (varsayılan olarak yüklüysa).</p>
+    </div>
+
+    <div class="card">
+      <h3>Üretim Ayarları</h3>
+      <div style="display:flex;gap:12px">
+        <div style="flex:1">
+          <label>Dil</label>
+          <select id="language"><option>JavaScript</option><option>Python</option><option>React</option><option>C#</option></select>
+        </div>
+        <div style="width:220px">
+          <label>Mod</label>
+          <select id="mode"><option value="online">Online (OpenAI)</option><option value="local">Local LLM</option></select>
+        </div>
+      </div>
+
+      <div style="margin-top:8px">
+        <input id="template" placeholder="Template (opsiyonel)"/>
+      </div>
+
+      <div style="margin-top:8px">
+        <textarea id="prompt" placeholder="Ne istiyorsun? Detay ver."></textarea>
+      </div>
+
+      <div style="margin-top:8px; display:flex; gap:8px">
+        <button id="generate">Üret</button>
+        <button id="clear">Temizle</button>
+        <button id="saveFile">Kaydet</button>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:12px">
+      <h3>Çıktı</h3>
+      <textarea id="output" readonly></textarea>
+    </div>
+
+    <div class="card" style="margin-top:12px">
+      <h3>Yerel LLM Kurulum Yardımcısı</h3>
+      <p class="muted">Windows için bir PowerShell scripti hazırladım; bu script llama.cpp derlemesi, GGML modeli indirme ve örnek local-llm wrapper oluşturma adımlarını otomatikleştirir. Script'i çalıştırmadan önce internet bağlantınız olmalıdır ve indirme ~1-4 GB olabilir.</p>
+      <button id="openReadme">Kurulum Talimatını Göster</button>
+    </div>
+
+  </div>
+
+<script src="renderer.js"></script>
+</body>
+</html>
